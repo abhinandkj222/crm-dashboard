@@ -1,7 +1,17 @@
-
 'use client';
 
 import { X, Building2, Phone, Copy } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 type CustomerDetailsModalProps = {
   open: boolean;
@@ -76,13 +86,40 @@ export default function CustomerDetailsModal({
                 </div>
 
                 <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-                  <button
-                    onClick={() => onDelete(customer.id)}
-                    className="w-full rounded-lg bg-red-600 px-4 py-2 text-white transition hover:bg-red-700 sm:w-auto"
-                  >
-                    Delete
-                  </button>
+                  <AlertDialog>
+                    <AlertDialogTrigger
+                      render={
+                        <button className="w-full rounded-lg bg-red-600 px-4 py-2 text-white transition hover:bg-red-700 sm:w-auto">
+                          Delete
+                        </button>
+                      }
+                    />
 
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Delete Customer?</AlertDialogTitle>
+
+                        <AlertDialogDescription>
+                          This action cannot be undone. This will permanently
+                          delete <b>{customer.name}</b>.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+
+                        <AlertDialogAction
+                          onClick={() => {
+                            onDelete(customer.id);
+                            onClose();
+                          }}
+                          className="bg-red-600 hover:bg-red-700"
+                        >
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                   <button
                     onClick={() => onEdit(customer)}
                     className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 sm:w-auto"

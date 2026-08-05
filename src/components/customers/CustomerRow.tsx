@@ -2,7 +2,18 @@
 
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical } from 'lucide-react';
+import { GripVertical, Pencil, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 type CustomerRowProps = {
   customer: {
@@ -15,9 +26,16 @@ type CustomerRowProps = {
     lastContact: string;
   };
   onClick: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 };
 
-export default function CustomerRow({ customer, onClick }: CustomerRowProps) {
+export default function CustomerRow({
+  customer,
+  onClick,
+  onEdit,
+  onDelete,
+}: CustomerRowProps) {
   const {
     attributes,
     listeners,
@@ -82,6 +100,54 @@ export default function CustomerRow({ customer, onClick }: CustomerRowProps) {
 
       <td className="px-5 py-4 whitespace-nowrap text-slate-300">
         {customer.lastContact}
+      </td>
+      <td className="px-5 py-4">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onEdit();
+            }}
+            className="text-slate-400 hover:text-blue-400"
+          >
+            <Pencil className="h-4 w-4" />
+          </button>
+
+          <AlertDialog>
+            <AlertDialogTrigger
+              render={
+                <button
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-slate-400 hover:text-red-500"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              }
+            />
+
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete Customer?</AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete{' '}
+                  <b>{customer.name}</b>.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+
+                <AlertDialogAction
+                  onClick={() => onDelete()}
+                  className="bg-red-600 hover:bg-red-700"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </td>
     </tr>
   );

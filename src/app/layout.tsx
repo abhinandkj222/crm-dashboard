@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import QueryProvider from '@/providers/QueryProvider';
 import { Toaster } from 'sonner';
+import { ThemeProvider } from 'next-themes';
 
 export const metadata: Metadata = {
   title: 'CRM Dashboard',

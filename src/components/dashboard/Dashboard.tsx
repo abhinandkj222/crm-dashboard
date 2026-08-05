@@ -9,6 +9,7 @@ import {
   deleteCustomer,
   reorderCustomers,
 } from '@/lib/customerApi';
+import { Users, UserCheck, UserX } from 'lucide-react';
 import CustomerToolbar from '@/components/customers/CustomerToolbar';
 import CustomerTable from '@/components/customers/CustomerTable';
 import CustomerPagination from '@/components/customers/CustomerPagination';
@@ -201,14 +202,63 @@ export default function Dashboard() {
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            CRM Dashboard
-          </h1>
+        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+          {/* Total Customers */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-slate-400">Total Customers</p>
 
-          <p className="mt-2 text-sm text-slate-400 sm:text-base">
-            Customer Management System
-          </p>
+                <h2 className="mt-2 text-3xl font-bold text-white">
+                  {customerList.length}
+                </h2>
+              </div>
+
+              <div className="rounded-lg bg-blue-500/20 p-3">
+                <Users className="h-7 w-7 text-blue-400" />
+              </div>
+            </div>
+          </div>
+
+          {/* Active Customers */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-slate-400">Active Customers</p>
+
+                <h2 className="mt-2 text-3xl font-bold text-green-400">
+                  {
+                    customerList.filter((c: any) => c.status === 'Active')
+                      .length
+                  }
+                </h2>
+              </div>
+
+              <div className="rounded-lg bg-green-500/20 p-3">
+                <UserCheck className="h-7 w-7 text-green-400" />
+              </div>
+            </div>
+          </div>
+
+          {/* Inactive Customers */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-slate-400">Inactive Customers</p>
+
+                <h2 className="mt-2 text-3xl font-bold text-red-400">
+                  {
+                    customerList.filter((c: any) => c.status === 'Inactive')
+                      .length
+                  }
+                </h2>
+              </div>
+
+              <div className="rounded-lg bg-red-500/20 p-3">
+                <UserX className="h-7 w-7 text-red-400" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="space-y-6">
@@ -248,6 +298,13 @@ export default function Dashboard() {
             customers={customerList}
             onReorder={async (customers) => {
               await reorderCustomersMutation.mutateAsync(customers);
+            }}
+            onEdit={(customer) => {
+              setEditingCustomer(customer);
+              setIsEditOpen(true);
+            }}
+            onDelete={async (id) => {
+              await deleteCustomerMutation.mutateAsync(id);
             }}
           />
 

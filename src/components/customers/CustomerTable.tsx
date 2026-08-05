@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import CustomerRow from './CustomerRow';
+import { exportCustomersToCSV } from '@/lib/exportCsv';
 
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
 
@@ -26,6 +27,8 @@ type CustomerTableProps = {
   toDate: string;
   phoneFilter: string;
   emailFilter: string;
+  onEdit: (customer: any) => void;
+  onDelete: (id: number) => void;
   onCustomerClick: (customer: any) => void;
   setTotalCustomers: React.Dispatch<React.SetStateAction<number>>;
   onReorder: (customers: any[]) => Promise<void>;
@@ -39,13 +42,14 @@ export default function CustomerTable({
   inactiveStatus,
   selectedCompanies,
   company,
-  sortBy,
   currentPage,
   rowsPerPage,
   fromDate,
   toDate,
   phoneFilter,
   emailFilter,
+  onEdit,
+  onDelete,
   setTotalCustomers,
   onCustomerClick,
   onReorder,
@@ -98,6 +102,10 @@ export default function CustomerTable({
     );
   });
 
+  const handleExport = () => {
+    exportCustomersToCSV(filteredCustomers);
+  };
+
   useEffect(() => {
     setTotalCustomers(filteredCustomers.length);
   }, [filteredCustomers, setTotalCustomers]);
@@ -127,6 +135,15 @@ export default function CustomerTable({
         items={paginatedCustomers.map((customer) => customer.id)}
         strategy={verticalListSortingStrategy}
       >
+        {' '}
+        <div className="mb-4 flex justify-end">
+          <button
+            onClick={handleExport}
+            className="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+          >
+            Export CSV
+          </button>
+        </div>
         <div className="overflow-hidden rounded-lg sm:rounded-xl border border-slate-800 bg-slate-900 shadow-lg">
           <div className="w-full overflow-x-auto rounded-xl">
             <table className="w-full min-w-[820px] text-left text-xs sm:text-sm lg:text-base text-white">
@@ -165,6 +182,8 @@ export default function CustomerTable({
                     key={customer.id}
                     customer={customer}
                     onClick={() => onCustomerClick(customer)}
+                    onEdit={() => onEdit(customer)}
+                    onDelete={() => onDelete(customer.id)}
                   />
                 ))}
               </tbody>

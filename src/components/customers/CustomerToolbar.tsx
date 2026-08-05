@@ -1,3 +1,5 @@
+import { Search } from 'lucide-react';
+
 type CustomerToolbarProps = {
   search: string;
   setSearch: React.Dispatch<React.SetStateAction<string>>;
@@ -29,13 +31,15 @@ export default function CustomerToolbar({
     <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 shadow-lg">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
         {/* Search */}
-        <div className="flex-1">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search customers..."
-            className="h-11 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 text-white outline-none transition focus:border-blue-500"
+            className="h-11 w-full rounded-lg border border-slate-700 bg-slate-950 pl-10 pr-4 text-white outline-none transition focus:border-blue-500"
           />
         </div>
 
